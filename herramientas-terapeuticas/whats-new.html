@@ -389,7 +389,7 @@ if(C){fetch("tt-flow.txt",{cache:"no-store"}).then(r=>r.ok?r.text():"").then(F=>
 (function(){
  var GIFT=["sakima gonzalez","keyon murray","deztiny menyhart","bria miller","susany tran","sarah zubair","joseph bae","stephanie munoz","shantal vasquez","ebony jackson","yitao liu","yolanda gonzalez","jennifer loaiza","chiemela nwanosike","denissie santana"];
  var P=new URLSearchParams(location.search),C=(P.get("c")||"").trim(),K="aliado_gift_2026";
- if(new Date()>new Date("2027-01-01T05:00:00Z"))return;
+ if(new Date()>new Date("2026-12-05T05:00:00Z"))return;
  var on=P.has("gift")||GIFT.indexOf(C.toLowerCase())>=0;if(!on)return;
  var SEEN="https://default5c737bedc35d48c39a6d89e766c7c7.03.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/27/workflows/938ceeb1b4fc4107a01de24450ffbf70/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=_jXoPBZxLe_fTmjU8dnD-bgcn47MTzBVa21a7-gEzw4",force=P.has("gift");
  try{if(!force&&localStorage.getItem(K))return;}catch(e){}
