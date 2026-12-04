@@ -45,7 +45,11 @@ def process(path, session):
     return crop
 
 def main():
-    url, sid = os.environ["PHOTO_URL"], os.environ["STAFF_ID"].strip()
+    if os.environ.get("GITHUB_EVENT_PATH"):   # read payload from file so the link never shows in public logs
+        p = json.load(open(os.environ["GITHUB_EVENT_PATH"]))["client_payload"]
+        url, sid = p["url"], str(p["id"]).strip()
+    else:
+        url, sid = os.environ["PHOTO_URL"], os.environ["STAFF_ID"].strip()
     if not sid.isdigit():
         sys.exit("bad staff id")
     import urllib.request
