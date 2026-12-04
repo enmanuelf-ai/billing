@@ -23,7 +23,7 @@ button:hover{background:#3d6f3a}
  function go(){location.replace(NEXT);}
  function call(a,ms){return Promise.race([fetch(SEEN+"&a="+a+"&c="+encodeURIComponent(C)).then(function(r){return r.json()}),new Promise(function(_,rej){setTimeout(rej,ms)})]);}
  var force=P.has("gift");
- if(new Date()>new Date("2027-01-01T05:00:00Z")){go();return;}
+ if(new Date()>new Date("2026-12-05T05:00:00Z")){go();return;}
  var seen=false;try{seen=!!localStorage.getItem(K);}catch(e){}
  if(seen&&!force){go();return;}
  function show(){
