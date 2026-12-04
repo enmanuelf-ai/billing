@@ -28,7 +28,8 @@
       .filter(function (h) { return h.d && h.d >= today; })
       .sort(function (a, b) { return a.d - b.d; })[0];
 
-    var css = '<style>.pt-tabs{overflow-x:auto;scrollbar-width:none}.pt-tabs::-webkit-scrollbar{display:none}.pt-tab{white-space:nowrap}'
+    var css = '<style>.wrap{max-width:840px!important}.pt-tabs{overflow-x:auto;scrollbar-width:none}.pt-tabs::-webkit-scrollbar{display:none}.pt-tab{white-space:nowrap;flex:1 1 auto!important;padding:10px 12px!important}'
+      + '@media(max-width:600px){.pt-tabs{flex-wrap:wrap;overflow:visible}.pt-tab{padding:9px 10px!important;font-size:.8rem!important}}'
       + '.bn-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.bn-grid>.bn-card:last-child{grid-column:1/-1}'
       + '.bn-card h3{margin:2px 0 0;font-size:18px;font-weight:800;color:#0f1729}'
       + '.bn-ico{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:19px;margin-bottom:10px}'
