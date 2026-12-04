@@ -22,9 +22,6 @@ jobs:
           key: u2net-human-seg-v1
       - run: pip install "rembg[cpu]==2.0.59" opencv-python-headless==4.10.0.84 pillow==10.4.0
       - name: Process
-        env:
-          PHOTO_URL: ${{ github.event.client_payload.url }}
-          STAFF_ID: ${{ github.event.client_payload.id }}
         run: python tools/process_photos.py .
       - name: Commit
         run: |
