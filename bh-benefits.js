@@ -64,8 +64,7 @@
         (nextHol ? '<ul class="bn-li"><li>Next: <b>' + esc(nextHol.h) + '</b> &middot; ' + esc(nextHol.d.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" })) + '</li></ul>' : "")
         + '<a class="bn-link" id="bnHol">See all company holidays &rarr;</a>')
       + card("&#127891;", "#f1ecff", "License renewal", "Paid by Aliado",
-        "Aliado covers the renewal of your professional license after 2 years of continuous full-time employment.", pill(lic),
-        '<ul class="bn-li"><li>Eligible from: <b>' + fmt(lic) + '</b></li></ul>')
+        "Aliado covers the renewal of your professional license after 2 years of continuous full-time employment.", "", "")
       + card("&#9201;&#65039;", "#e8f1ff", "Extra hours", "Paid separately",
         "Hours you work above your weekly goal in My Billing Hours are paid as additional hours.", "", "")
       + card("&#129309;", "#e8f5ee", "Referral bonus", "Up to $1,250 per hire",
