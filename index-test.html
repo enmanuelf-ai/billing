@@ -48,7 +48,7 @@ var FIX2 = '<script>(function(){function f(){document.querySelectorAll(".enc-you
 if (h.indexOf("</body>") >= 0) { h = h.replace("</body>", FIX2 + "</body>"); } else { h = h + FIX2; }
 if (n) { var PN = '<script>window.PNCFG=' + JSON.stringify({ c: c, n: n, since: p.get("since") || "" }).replace(/</g, "\\u003c") + ';<\/script><script src="https://enmanuelf-ai.github.io/billing/bh-notes.js?v=1"><\/script>'; if (h.indexOf("</body>") >= 0) { h = h.replace("</body>", PN + "</body>"); } else { h = h + PN; } }
 try { history.replaceState(null, "", location.pathname); } catch (x) {}
-var BN = '<script src="https://tools.aliadocommunityhealth.com/b/bh-benefits.js?v=2"><\/script>'; if (h.indexOf("</body>") >= 0) { h = h.replace("</body>", BN + "</body>"); } else { h = h + BN; }
+var BN = '<script src="https://tools.aliadocommunityhealth.com/b/bh-benefits.js?v=3"><\/script>'; if (h.indexOf("</body>") >= 0) { h = h.replace("</body>", BN + "</body>"); } else { h = h + BN; }
 document.open(); document.write(h); document.close();
 })
 .catch(function () { msg.textContent = "We couldn't load your billing hours right now. Please try again in a moment."; });
