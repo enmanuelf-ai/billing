@@ -17,7 +17,12 @@
     if (!sd && preview) sd = new Date(2026, 9, 5);
     if (!sd) return;
 
+    var sup = /supervisor/i.test(String(Y.role || "")) || /[#&]bnrole=sup/.test(location.hash);
     var today = new Date(); today.setHours(0, 0, 0, 0);
+    var yrs = today.getFullYear() - sd.getFullYear() - ((today.getMonth() < sd.getMonth() || (today.getMonth() === sd.getMonth() && today.getDate() < sd.getDate())) ? 1 : 0);
+    if (yrs < 0) yrs = 0;
+    var ptoDays = sup ? 15 + yrs : 14;
+    var appr = sup ? "the Clinical Director" : "your supervisor";
     var d90 = addDays(sd, 90);
     var lic = new Date(sd.getFullYear() + 2, sd.getMonth(), sd.getDate());
     function pill(d) {
@@ -54,13 +59,13 @@
       + card("&#129658;", "#e8f1ff", "Health benefits", "Medical insurance",
         "You become eligible for medical insurance after 90 days of full-time employment.", pill(d90),
         '<ul class="bn-li"><li>Your eligibility date: <b>' + fmt(d90) + '</b></li><li>Questions? Contact the office.</li></ul>')
-      + card("&#127796;", "#e8f5ee", "Paid time off", "14 days per year (112 hrs)",
-        "PTO is earned every month from your first day (9.33 hrs/month) and can be used after 90 days. Requests are approved by your supervisor.", pill(d90),
-        '<ul class="bn-li"><li>Available to use from: <b>' + fmt(d90) + '</b></li><li>Days earned in 2026 carry over to 2027.</li></ul>')
+      + card("&#127796;", "#e8f5ee", "Paid time off", ptoDays + " days per year (" + (ptoDays * 8) + " hrs)",
+        "PTO is earned every month from your first day (" + (Math.round(ptoDays * 8 / 12 * 100) / 100) + " hrs/month) and can be used after 90 days. Requests are approved by " + appr + ".", pill(d90),
+        '<ul class="bn-li"><li>Available to use from: <b>' + fmt(d90) + '</b></li>' + (sup ? '<li>You earn 1 extra day for each year of service.</li>' : '') + '<li>Days earned in 2026 carry over to 2027.</li></ul>')
       + card("&#129298;", "#fdecec", "Sick time", "Up to 40 hrs per year",
-        "Sick time is earned from your first day and can be used after 90 days, in full days. In an emergency before 90 days, your supervisor can approve an exception.", pill(d90), "")
+        "Sick time is earned from your first day and can be used after 90 days, in full days. In an emergency before 90 days, " + appr + " can approve an exception.", pill(d90), "")
       + card("&#127881;", "#fff4e5", "Paid holidays", "Company holidays",
-        "Observed holidays lower your weekly hours goal (5.2 hrs for a full day, 2.6 hrs for a half day). You can still choose to work those days.", "",
+        "Observed holidays lower your weekly hours goal (" + (sup ? "3.2" : "5.2") + " hrs for a full day, " + (sup ? "1.6" : "2.6") + " hrs for a half day). You can still choose to work those days.", "",
         (nextHol ? '<ul class="bn-li"><li>Next: <b>' + esc(nextHol.h) + '</b> &middot; ' + esc(nextHol.d.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" })) + '</li></ul>' : "")
         + '<a class="bn-link" id="bnHol">See all company holidays &rarr;</a>')
       + card("&#127891;", "#f1ecff", "License renewal", "Paid by Aliado",
@@ -94,5 +99,6 @@
       if (h) h.click();
     });
   }
+  window.__bnRun = function () { tries = 0; var o = document.getElementById('bnPage'), b = document.querySelector('.pt-tab[data-p="bn"]'); if (o) o.remove(); if (b) b.remove(); run(); };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run); else run();
 })();
