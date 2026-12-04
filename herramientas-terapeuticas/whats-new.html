@@ -391,12 +391,18 @@ if(C){fetch("tt-flow.txt",{cache:"no-store"}).then(r=>r.ok?r.text():"").then(F=>
  var P=new URLSearchParams(location.search),C=(P.get("c")||"").trim(),K="aliado_gift_2026";
  if(new Date()>new Date("2027-01-01T05:00:00Z"))return;
  var on=P.has("gift")||GIFT.indexOf(C.toLowerCase())>=0;if(!on)return;
- try{if(!P.has("gift")&&localStorage.getItem(K))return;}catch(e){}
+ var SEEN="https://default5c737bedc35d48c39a6d89e766c7c7.03.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/27/workflows/938ceeb1b4fc4107a01de24450ffbf70/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=_jXoPBZxLe_fTmjU8dnD-bgcn47MTzBVa21a7-gEzw4",force=P.has("gift");
+ try{if(!force&&localStorage.getItem(K))return;}catch(e){}
+ function call(a){return fetch(SEEN+"&a="+a+"&c="+encodeURIComponent(C)).then(function(r){return r.json()});}
+ function show(){
  var f=(C.split(" ")[0]||"").replace(/[<>&"]/g,"");
  var d=document.createElement("div");d.id="giftOv";
  d.innerHTML='<div class="gc"><img src="https://enmanuelf-ai.github.io/billing/m/aliado-holiday-gift.jpg" alt="Holiday gift cards"><div class="gb"><div class="gl">Happy Holidays</div><h2>A thank-you'+(f?' for you, '+f:' for you')+'!</h2><p>Thank you for everything you do for our families this year.</p><div class="gr"><div><b>$100</b><span>Amazon</span></div><div><b>$100</b><span>Texas Roadhouse</span></div></div><p>Your gift cards are ready at the office &mdash; stop by and pick them up from <b>Kamilah</b>.</p><button type="button" id="giftOk">Got it</button></div></div>';
  document.body.appendChild(d);
- document.getElementById("giftOk").onclick=function(){try{localStorage.setItem(K,"1")}catch(e){}d.remove();};
+ document.getElementById("giftOk").onclick=function(){try{localStorage.setItem(K,"1")}catch(e){}d.remove();if(C&&!force)call("set").catch(function(){});};
+ }
+ if(!C||force){show();return;}
+ call("check").then(function(r){if(r&&r.seen){try{localStorage.setItem(K,"1")}catch(e){}}else show();},show);
 })();
 </script>
 </body>
