@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aliado</title>
+<style>
+html,body{margin:0;height:100%;background:#eef3ef;font-family:Arial,Helvetica,sans-serif}
+#giftOv{min-height:100%;display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box}
+.gc{background:#fff;border-radius:18px;max-width:420px;width:100%;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.18)}
+.gc img{display:block;width:100%;height:auto}
+.gb{padding:18px 20px 20px;text-align:center;color:#33404d}
+.gl{font-size:11px;font-weight:700;letter-spacing:2px;color:#4f8a4b;text-transform:uppercase}
+h2{font-family:Georgia,'Times New Roman',serif;font-size:24px;color:#1f3a5f;margin:6px 0 8px;line-height:1.2}
+p{font-size:15px;line-height:1.55;margin:0 0 12px}
+.gr{display:flex;gap:8px;margin:4px 0 14px}
+.gr div{flex:1;background:#f6f9f7;border:1px solid #dfe8e2;border-radius:12px;padding:10px 6px}
+.gr b{display:block;font-family:Georgia,serif;font-size:22px;color:#1f3a5f}
+.gr span{font-size:11px;font-weight:700;color:#4f8a4b;text-transform:uppercase;letter-spacing:.5px}
+button{background:#4f8a4b;color:#fff;border:0;border-radius:10px;padding:13px 28px;font-size:16px;font-weight:700;cursor:pointer;width:100%;transition:background .15s}
+button:hover{background:#3d6f3a}
+</style></head><body>
+<script>
+(function(){
+ var P=new URLSearchParams(location.search);var C=(P.get("c")||"").trim();var K="aliado_gift_2026";
+ var SEEN="https://default5c737bedc35d48c39a6d89e766c7c7.03.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/27/workflows/938ceeb1b4fc4107a01de24450ffbf70/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=_jXoPBZxLe_fTmjU8dnD-bgcn47MTzBVa21a7-gEzw4";
+ var NEXT="https://tools.aliadocommunityhealth.com/whats-new.html"+location.search;
+ function go(){location.replace(NEXT);}
+ function call(a,ms){return Promise.race([fetch(SEEN+"&a="+a+"&c="+encodeURIComponent(C)).then(function(r){return r.json()}),new Promise(function(_,rej){setTimeout(rej,ms)})]);}
+ var force=P.has("gift");
+ if(new Date()>new Date("2027-01-01T05:00:00Z")){go();return;}
+ var seen=false;try{seen=!!localStorage.getItem(K);}catch(e){}
+ if(seen&&!force){go();return;}
+ function show(){
+  var f=(C.split(" ")[0]||"").replace(/[<>&"]/g,"");
+  var d=document.createElement("div");
+  d.innerHTML='<div id="giftOv"><div class="gc"><img src="https://enmanuelf-ai.github.io/billing/m/aliado-holiday-gift.jpg" alt="Holiday gift cards"><div class="gb"><div class="gl">Happy Holidays</div><h2>A thank-you for you'+(f?', '+f:'')+'!</h2><p>Thank you for everything you do for our families this year.</p><div class="gr"><div><b>$100</b><span>Amazon</span></div><div><b>$100</b><span>Texas Roadhouse</span></div></div><p>Your gift cards are ready at the office &mdash; stop by and pick them up from <b>Kamilah</b>.</p><button type="button" id="giftOk">Got it</button></div></div></div>';
+  document.body.appendChild(d.firstChild);
+  document.getElementById("giftOk").onclick=function(){
+   this.disabled=true;this.textContent="One moment...";
+   try{localStorage.setItem(K,"1")}catch(e){}
+   if(!C||force){go();return;}
+   call("set",5000).then(go,go);
+  };
+ }
+ if(!C||force){show();return;}
+ call("check",5000).then(function(r){if(r&&r.seen){try{localStorage.setItem(K,"1")}catch(e){}go();}else show();},show);
+})();
+</script></body></html>
