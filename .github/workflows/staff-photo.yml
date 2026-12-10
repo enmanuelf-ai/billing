@@ -20,7 +20,7 @@ jobs:
         with:
           path: ~/.u2net
           key: u2net-human-seg-v1
-      - run: pip install "rembg[cpu]==2.0.59" opencv-python-headless==4.10.0.84 pillow==10.4.0
+      - run: pip install "rembg[cpu]==2.0.59" opencv-python-headless==4.10.0.84 pillow==10.4.0 pillow-heif==0.18.0
       - name: Process
         run: python tools/process_photos.py .
       - name: Commit
