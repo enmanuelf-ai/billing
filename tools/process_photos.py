@@ -7,6 +7,7 @@ from pathlib import Path
 import cv2, numpy as np
 from PIL import Image, ImageOps
 from rembg import remove, new_session
+import pillow_heif; pillow_heif.register_heif_opener()  # read iPhone HEIC photos
 
 ROOT = Path(sys.argv[1] if len(sys.argv) > 1 else ".")
 OUT = ROOT / "m"
