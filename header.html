@@ -182,8 +182,8 @@
   var tgDay = nthDow(11, 4, 4), ldDay = nthDow(9, 1, 1);
   var holiday = force && /^(tg|xm|ny|j4|ld)$/.test(force) ? force :
     between(addD(tgDay, -3), tgDay) ? "tg" :
-    between(d(12, 18), d(12, 26)) ? "xm" :
-    (between(d(12, 30), d(12, 31)) || between(d(1, 1), d(1, 2))) ? "ny" :
+    between(d(12, 13), d(12, 30)) ? "xm" :
+    (between(d(12, 31), d(12, 31)) || between(d(1, 1), d(1, 1))) ? "ny" :
     between(d(7, 1), d(7, 5)) ? "j4" :
     between(addD(ldDay, -3), ldDay) ? "ld" : "";
 
@@ -253,22 +253,27 @@
     return true;
   }
   if (!isHw && holiday) applyHoliday(holiday);
+  /* Holiday season (Dec 13 - Jan 1): show the animated greeting page (holidays.html) unless a personal celebration applies */
+  var SEASON = !isHw && (holiday === "xm" || holiday === "ny");
+  function goSeason() { if (SEASON) location.replace("holidays.html#m=" + (holiday === "xm" ? "hol" : "ny") + "&c=" + encodeURIComponent(full)); }
+  function showPage() { document.documentElement.style.visibility = ""; }
+  if (SEASON) { document.documentElement.style.visibility = "hidden"; setTimeout(function () { if (document.documentElement.style.visibility === "hidden") goSeason(); }, 4000); }
 
   /* Personal celebrations override holidays. Test with #theme=bday / bdsoon / six / anniv */
   var forced = { bday: { mode: "bday" }, bdsoon: { mode: "bday_soon", days: 3 }, six: { mode: "six_months" }, anniv: { mode: "anniversary", years: 1 } }[force];
-  if (forced) { applyPersonal(forced); }
+  if (forced) { applyPersonal(forced); showPage(); }
   else if (full && !isHw) {
     var key = "aliado_cel_" + full.toLowerCase() + "_" + today.toDateString();
     var cached = null;
     try { cached = JSON.parse(localStorage.getItem(key) || "null"); } catch (e) {}
-    if (cached) { applyPersonal(cached); }
+    if (cached) { if (applyPersonal(cached)) showPage(); else goSeason(); }
     else if (CHECK_URL.indexOf("http") === 0) {
       fetch(CHECK_URL + "&c=" + encodeURIComponent(full)).then(function (r) { return r.json(); }).then(function (r) {
         try { localStorage.setItem(key, JSON.stringify(r)); } catch (e) {}
-        applyPersonal(r);
-      }).catch(function () {});
-    }
-  }
+        if (applyPersonal(r)) showPage(); else goSeason();
+      }).catch(function () { goSeason(); });
+    } else { goSeason(); }
+  } else { goSeason(); }
 })();
 </script>
 </body>
