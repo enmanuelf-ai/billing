@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aliado holiday greeting</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@1,500;1,600&family=Lora:wght@400&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:transparent;font-family:Inter,"Segoe UI",Arial,sans-serif}
+.scene{position:relative;width:100%;aspect-ratio:1.45/1;border-radius:18px;overflow:hidden;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;background:#0b2416}
+.scene>*{position:absolute}
+.bg{inset:0;width:100%;height:100%;object-fit:cover}
+.fill{inset:0;width:100%;height:100%;pointer-events:none}
+.logo{left:4.6%;top:5.5%;width:12.5%;aspect-ratio:1;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.35);z-index:6}
+.logo img{width:96%;height:96%;object-fit:contain}
+.serif{font-family:"Playfair Display",Georgia,"Times New Roman",serif;font-style:italic;font-weight:500;line-height:1.04;letter-spacing:-.01em}
+
+/* ===== Happy Holidays ===== */
+.hol .shade{background:linear-gradient(90deg,#0a2214 0%,#0b2416 36%,rgba(11,36,22,.75) 46%,rgba(11,36,22,0) 58%)}
+.hol .snow{-webkit-mask-image:var(--glass);mask-image:var(--glass);-webkit-mask-size:100% 100%;mask-size:100% 100%}
+.hol .copy{left:5.5%;top:25%;width:43%;z-index:5;color:#f6efdf}
+.hol h1{font-size:7.4vw;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.hol .rule{width:16%;height:2px;background:#c9a24a;margin:5.5% 0 5%}
+.hol p{font-family:Lora,Georgia,serif;font-size:3.3vw;line-height:1.32;color:#efe6d2}
+.tw{position:absolute;width:3.2%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,#fff6d6 0%,rgba(255,214,120,.85) 22%,rgba(255,190,80,0) 70%);mix-blend-mode:screen;animation:tw ease-in-out infinite;pointer-events:none;z-index:3}
+@keyframes tw{0%,100%{opacity:.15;transform:translate(-50%,-50%) scale(.6)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.25)}}
+
+/* ===== Happy New Year ===== */
+.ny{background:#2a0a20}
+.ny .bg{object-position:50% 30%}
+.ny .fw{mix-blend-mode:screen;z-index:2}
+.ny .shade{background:linear-gradient(0deg,rgba(38,6,28,.92) 0%,rgba(38,6,28,.65) 26%,rgba(38,6,28,0) 48%);z-index:3}
+.ny .copy{left:5.5%;right:5.5%;bottom:6.5%;z-index:5;color:#fff}
+.ny h1{font-size:7.2vw;text-shadow:0 2px 12px rgba(0,0,0,.45)}
+.ny p{font-size:3.25vw;font-weight:500;margin-top:2.2%;color:#f3e6ee}
+.glint{position:absolute;width:9%;aspect-ratio:1;transform:translate(-50%,-50%);z-index:4;pointer-events:none;animation:glint ease-in-out infinite}
+.glint::before,.glint::after{content:"";position:absolute;left:50%;top:50%;background:linear-gradient(90deg,transparent,#fff,transparent);transform:translate(-50%,-50%)}
+.glint::before{width:100%;height:2px}
+.glint::after{width:2px;height:100%;background:linear-gradient(0deg,transparent,#fff,transparent)}
+.glint i{position:absolute;inset:32%;border-radius:50%;background:radial-gradient(circle,#fff 0%,rgba(255,200,230,.6) 40%,transparent 70%)}
+@keyframes glint{0%,100%{opacity:0;transform:translate(-50%,-50%) scale(.3) rotate(0)}45%,55%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(25deg)}}
+</style>
+</head>
+<body>
+<div class="scene" id="scene"></div>
+<script>
+(function(){
+  var ASSET = window.ASSETS || { hol:"hol_bg_w.jpg", glass:"glass.png", ny:"ny_bg_w.jpg", logo:"logo_s.png" };
+  var SPOTS = [[64.22, 2.44], [90.83, 4.99], [80.5, 7.76], [95.64, 9.76], [85.17, 10.09], [99.77, 15.3], [90.44, 15.74], [84.02, 18.51], [99.46, 21.18], [83.41, 24.17], [86.09, 28.27], [96.33, 28.38], [79.2, 28.6], [89.98, 34.7], [95.11, 39.25], [83.1, 40.69], [87.08, 51.0], [73.55, 51.55], [69.34, 53.44], [82.65, 53.44], [95.87, 57.43], [74.62, 57.76], [92.43, 57.87], [84.48, 60.86], [76.61, 62.31], [80.73, 63.19], [90.14, 63.19], [87.84, 66.96], [66.06, 67.29], [82.8, 68.51], [69.34, 69.4], [85.32, 77.05], [98.01, 78.05], [75.76, 78.49], [66.06, 79.27], [87.54, 82.37], [63.91, 85.03], [73.62, 85.14], [97.78, 85.48], [80.12, 86.81], [60.55, 88.14], [57.42, 91.13], [78.75, 93.24], [84.25, 96.9], [81.04, 99.45], [92.2, 99.45]];
+  var p = new URLSearchParams((location.hash||"").slice(1));
+  var mode = window.MODE || p.get("m") || "hol";
+  var first = ((window.NAME || p.get("c") || "").trim().split(/\s+/)[0]) || "friend";
+  var scene = document.getElementById("scene");
+  scene.className = "scene " + mode;
+  function rnd(a,b){return a+Math.random()*(b-a)}
+  function esc(s){return s.replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+  var logo = '<div class="logo"><img src="'+ASSET.logo+'" alt="Aliado Community Health"></div>';
+
+  if (mode === "hol") {
+    scene.style.setProperty("--glass","url("+ASSET.glass+")");
+    var tw = SPOTS.map(function(s){return '<span class="tw" style="left:'+s[0]+'%;top:'+s[1]+'%;animation-duration:'+rnd(1.6,3.4).toFixed(2)+'s;animation-delay:-'+rnd(0,3).toFixed(2)+'s"></span>';}).join("");
+    scene.innerHTML = '<img class="bg" src="'+ASSET.hol+'" alt="">' +
+      '<canvas class="fill snow" id="snow"></canvas>' + tw +
+      '<div class="fill shade"></div>' + logo +
+      '<div class="copy"><h1 class="serif">Happy<br>Holidays,<br>'+esc(first)+'!</h1><div class="rule"></div>' +
+      '<p>Wishing you and your loved ones a joyful and peaceful holiday season.</p></div>' +
+      '<canvas class="fill" id="flurry" style="z-index:7"></canvas>';
+    snowfall(document.getElementById("snow"), 130, false);
+    var flurry = snowfall(document.getElementById("flurry"), 0, true);
+    scene.addEventListener("click", function(e){ var r=scene.getBoundingClientRect(); flurry.burst(e.clientX-r.left, e.clientY-r.top); });
+  } else {
+    var gl = [[39.8,15.6,2.8],[62.3,11.8,3.4],[94.6,7.4,3.1],[25.3,19.4,3.8]];
+    scene.innerHTML = '<img class="bg" src="'+ASSET.ny+'" alt="">' +
+      '<canvas class="fill fw" id="fw"></canvas>' +
+      gl.map(function(g,i){return '<span class="glint" style="left:'+g[0]+'%;top:'+g[1]+'%;animation-duration:'+g[2]+'s;animation-delay:-'+(i*0.9)+'s"><i></i></span>';}).join("") +
+      '<div class="fill shade"></div>' + logo +
+      '<div class="copy"><h1 class="serif">Happy New Year,<br>'+esc(first)+'!</h1>' +
+      '<p>Thank you for being there for our families in 2026.</p></div>';
+    var fw = fireworks(document.getElementById("fw"));
+    scene.addEventListener("click", function(e){ var r=scene.getBoundingClientRect(); fw.boom(e.clientX-r.left, e.clientY-r.top, 1.2); fw.boom(e.clientX-r.left+30, e.clientY-r.top-20, .8); });
+  }
+
+  function fit(c){ var d=window.devicePixelRatio||1; c.width=c.offsetWidth*d; c.height=c.offsetHeight*d; return d; }
+
+  function snowfall(c, count, burstOnly){
+    var ctx=c.getContext("2d"), d=fit(c), flakes=[], W=c.width, H=c.height;
+    function make(x,y,vx,vy,life){ return {x:x,y:y,r:rnd(.8,2.6)*d,vx:vx,vy:vy,sw:rnd(0,6.28),o:rnd(.55,1),life:life}; }
+    for(var i=0;i<count;i++) flakes.push(make(rnd(0,W),rnd(0,H),0,rnd(.25,.9)*d,-1));
+    window.addEventListener("resize",function(){ d=fit(c); W=c.width; H=c.height; });
+    (function loop(){
+      ctx.clearRect(0,0,W,H);
+      for(var i=flakes.length-1;i>=0;i--){
+        var f=flakes[i]; f.sw+=.02;
+        f.x+=f.vx+Math.sin(f.sw)*.35*d; f.y+=f.vy;
+        if(f.life>0){ f.vx*=.97; f.vy=Math.min(f.vy+.03*d, 1.4*d); f.life--; if(f.life<=0||f.y>H+5){flakes.splice(i,1);continue;} }
+        else if(f.y>H+4){ f.y=-4; f.x=rnd(0,W); }
+        ctx.globalAlpha=f.life>0?Math.min(1,f.life/40)*f.o:f.o;
+        ctx.fillStyle="#fff"; ctx.beginPath(); ctx.arc(f.x,f.y,f.r,0,6.283); ctx.fill();
+      }
+      ctx.globalAlpha=1; requestAnimationFrame(loop);
+    })();
+    return { burst:function(x,y){ for(var i=0;i<60;i++){ var a=rnd(0,6.283),s=rnd(1,4)*d; flakes.push(make(x*d,y*d,Math.cos(a)*s,Math.sin(a)*s-1.5*d,rnd(90,160)|0)); } } };
+  }
+
+  function fireworks(c){
+    var ctx=c.getContext("2d"), d=fit(c), W=c.width, H=c.height, parts=[];
+    var cols=[["#ffffff","#ffd1ec"],["#ff4fa3","#ffc2e1"],["#f3d27a","#fff3c4"],["#c9b8ff","#ffffff"],["#ff7a7a","#ffd6d6"]];
+    var spots=[[.13,.15],[.87,.13],[.3,.07],[.7,.06],[.5,.05],[.08,.42],[.93,.38]];
+    function boom(x,y,scale){
+      scale=scale||1; var col=cols[(Math.random()*cols.length)|0], n=64, sp=W/380*scale;
+      for(var i=0;i<n;i++){ var a=i/n*6.283+rnd(-.05,.05), s=rnd(1.6,3.2)*sp;
+        parts.push({x:x,y:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:rnd(55,85),m:85,c:Math.random()<.7?col[0]:col[1],tr:[]}); }
+    }
+    function auto(){ var s=spots[(Math.random()*spots.length)|0]; boom((s[0]+rnd(-.04,.04))*W,(s[1]+rnd(-.03,.05))*H,rnd(.75,1.15)); }
+    for(var k=0;k<3;k++) auto();
+    setInterval(auto, 850);
+    window.addEventListener("resize",function(){ d=fit(c); W=c.width; H=c.height; });
+    (function loop(){
+      ctx.globalCompositeOperation="destination-out"; ctx.fillStyle="rgba(0,0,0,.28)"; ctx.fillRect(0,0,W,H);
+      ctx.globalCompositeOperation="lighter";
+      for(var i=parts.length-1;i>=0;i--){ var q=parts[i];
+        q.x+=q.vx; q.y+=q.vy; q.vy+=.035*d; q.vx*=.982; q.vy*=.982; q.l--;
+        if(q.l<=0){parts.splice(i,1);continue;}
+        var a=q.l/q.m; ctx.globalAlpha=a*(q.l%7<5?1:.55);
+        ctx.fillStyle=q.c; ctx.beginPath(); ctx.arc(q.x,q.y,1.5*d,0,6.283); ctx.fill();
+      }
+      ctx.globalAlpha=1; requestAnimationFrame(loop);
+    })();
+    return { boom:function(x,y,s){ boom(x*d,y*d,s); } };
+  }
+})();
+</script>
+</body>
+</html>
