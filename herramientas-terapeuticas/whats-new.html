@@ -123,7 +123,36 @@ body.home .allset{display:block}
 body.home #s2 .hero,body.home #s2 .card,body.home .stepbar{display:none!important}
 body.home #s2{gap:12px}
 body.home #toDash{padding:14px}
+
+/* ---- Holiday season (Dec 13 - Jan 1): dark pine/gold to match the app theme ---- */
+html.xmas body{color:#F6EFDF}
+html.xmas .hero{background:linear-gradient(135deg,#B3122E 0%,#6E0B1C 100%)}
+html.xmas .stepbar{color:#E8C77A}
+html.xmas .stepbar .dots i{background:rgba(246,239,223,.25)}
+html.xmas .stepbar .dots i.on{background:#E8C77A}
+html.xmas .eyebrow{color:#E8C77A}
+html.xmas .s1 h1{color:#F6EFDF}
+html.xmas .s1 .sub,html.xmas .sub{color:#DCD4C2}
+html.xmas .info{background:rgba(255,255,255,.06);border-color:rgba(201,162,74,.45);color:#E6DDC8}
+html.xmas .info svg{color:#E8C77A}
+html.xmas .panel{background:rgba(255,255,255,.06);border-color:rgba(201,162,74,.45)}
+html.xmas .q > b{color:#F6EFDF}
+html.xmas .q > b span{color:#B9B3A3}
+html.xmas .seg{border-color:rgba(201,162,74,.45)}
+html.xmas .seg .opt{background:transparent;color:#F6EFDF;border-left-color:rgba(201,162,74,.3)}
+html.xmas .seg .opt:hover{background:rgba(232,199,122,.15)}
+html.xmas .seg .opt[aria-pressed="true"]{background:#E8C77A;color:#0B2416}
+html.xmas .full{background:transparent;border-color:rgba(201,162,74,.45);color:#F6EFDF}
+html.xmas textarea,html.xmas input[type=date]{background:rgba(255,255,255,.08);border-color:rgba(201,162,74,.45);color:#F6EFDF}
+html.xmas textarea::placeholder{color:#A9B3A8}
+html.xmas .send{background:#C9A24A;color:#0B2416}
+html.xmas .send:hover{background:#E8C77A}
+html.xmas .send:disabled{background:rgba(255,255,255,.15);color:#A9B3A8}
+html.xmas .err{color:#FF8A80}
+html.xmas .done{background:rgba(255,255,255,.06);border-color:rgba(201,162,74,.5);color:#E6DDC8}
+html.xmas .done b,html.xmas .done button{color:#E8C77A}
 </style>
+<script>try{var _n=new Date(),_m=_n.getMonth(),_d=_n.getDate();if((_m===11&&_d>=13)||(_m===0&&_d<=1)||/(^|[#&])t=xmas/.test(location.hash))document.documentElement.classList.add("xmas")}catch(e){}</script>
 </head>
 <body>
 <div class="wrap">
