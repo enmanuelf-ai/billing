@@ -30,12 +30,48 @@
   .brand { margin-top: 22px; font-size: 0.66rem; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; color: #a0aab8; }
   .confetti { position: fixed; top: -12px; width: 8px; height: 14px; border-radius: 2px; opacity: .9; animation: fall linear forwards; pointer-events: none; }
   @keyframes fall { to { transform: translateY(110vh) rotate(540deg); opacity: 0; } }
+
+  /* ===== Holiday season (Dec 13 - Jan 1) ===== */
+  body.hol { background: radial-gradient(circle at 20% 15%, #1d4a32 0%, transparent 50%), radial-gradient(circle at 80% 90%, #c9a24b22 0%, transparent 45%), linear-gradient(165deg, #07170e 0%, #0b2416 55%, #123522 100%); }
+  body.hol .card { z-index: 2; border: 2px solid #e9d7a6; box-shadow: 0 30px 60px rgba(0,0,0,0.45), 0 0 0 6px rgba(201,162,75,0.18); }
+  body.hol .logo { border-color: #f3d27a; box-shadow: 0 8px 24px rgba(0,0,0,0.35), 0 0 0 3px #c9a24b; }
+  body.hol .stamp { background: #fbf5e6; color: #7a5a14; }
+  body.hol .quote { color: #0b2416; }
+  .ribbon { display: none; }
+  body.hol .ribbon { display: block; margin: 0 auto 14px; font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.05rem; color: #9b7a2c; letter-spacing: .01em; }
+  body.hol .ribbon:before, body.hol .ribbon:after { content: ''; display: inline-block; width: 26px; height: 1px; background: #c9a24b; vertical-align: middle; margin: 0 10px; }
+  .holly { display: none; position: absolute; top: 14px; right: 18px; width: 46px; height: 34px; }
+  body.hol .holly { display: block; }
+  body.ny .holly { display: none; }
+  body.hol .holly.l { right: auto; left: 18px; transform: scaleX(-1); }
+  .snow { position: fixed; top: -14px; color: #fff; pointer-events: none; user-select: none; animation: snow linear infinite; z-index: 1; text-shadow: 0 0 6px rgba(255,255,255,.6); }
+  @keyframes snow { 0% { transform: translate(0,-10px) rotate(0); } 50% { transform: translate(18px,55vh) rotate(180deg); } 100% { transform: translate(-6px,110vh) rotate(360deg); } }
+  .spark { position: fixed; width: 6px; height: 6px; border-radius: 50%; pointer-events: none; animation: burst 1.3s ease-out forwards; z-index: 1; }
+  @keyframes burst { to { transform: translate(var(--x), var(--y)); opacity: 0; } }
+
+  .sky { display: none; position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+  body.hol:not(.ny) .sky { display: block; }
+  .moon { position: absolute; top: 18px; right: 7vw; width: 54px; height: 54px; border-radius: 50%; background: radial-gradient(circle at 38% 38%, #fffbea 0%, #f6e7b4 60%, #e8d08a 100%); box-shadow: 0 0 30px 10px rgba(246,231,180,.28); }
+  .sleigh { position: absolute; top: 26px; left: -220px; width: 190px; height: 44px; opacity: .9; filter: drop-shadow(0 0 6px rgba(246,231,180,.55)); animation: fly 9s 1.2s linear infinite; }
+  @keyframes fly { 0% { transform: translate(0, 18px); } 50% { transform: translate(60vw, -6px); } 100% { transform: translate(calc(100vw + 260px), 10px); } }
+  .burst { position: fixed; top: -16px; pointer-events: none; z-index: 1; animation: fall linear forwards; }
 </style>
 </head>
 <body>
+  <div class="sky"><div class="moon"></div><svg class="sleigh" viewBox="0 0 190 44" aria-hidden="true"><g fill="#f6efdf" stroke="#f6efdf" stroke-linecap="round">
+<path d="M8 30 q30 -4 60 -2" stroke-width="1" fill="none" opacity=".7"/>
+<g><ellipse cx="22" cy="27" rx="11" ry="5"/><path d="M14 24 l-3 -6 M30 24 l3 -7" stroke-width="2"/><circle cx="34" cy="21" r="3"/><path d="M35 18 l2 -5 l2 2 M36 18 l-1 -5" stroke-width="1.2" fill="none"/><path d="M15 31 l-4 7 M19 31 l1 8 M27 31 l3 7 M29 31 l6 6" stroke-width="1.6"/></g>
+<g transform="translate(36 0)"><ellipse cx="22" cy="27" rx="11" ry="5"/><path d="M14 24 l-3 -6 M30 24 l3 -7" stroke-width="2"/><circle cx="34" cy="21" r="3"/><path d="M35 18 l2 -5 l2 2 M36 18 l-1 -5" stroke-width="1.2" fill="none"/><path d="M15 31 l-4 7 M19 31 l1 8 M27 31 l3 7 M29 31 l6 6" stroke-width="1.6"/></g>
+<path d="M66 27 l40 2" stroke-width="1" opacity=".7"/>
+<path d="M104 20 h40 q12 0 14 12 h-50 q-6 -2 -4 -12z"/><path d="M100 40 h62 q8 0 10 -6" stroke-width="2.4" fill="none"/><path d="M112 32 v8 M148 32 v8" stroke-width="2"/>
+<circle cx="132" cy="12" r="6"/><path d="M126 20 q6 -6 12 0 v4 h-12z"/><path d="M127 8 l10 -2 l6 6 l-4 1z"/><circle cx="144" cy="12" r="2"/><path d="M144 20 l10 -4 l3 6 l-6 2z"/>
+</g></svg></div>
   <div class="card">
+    <svg class="holly" viewBox="0 0 46 34" aria-hidden="true"><path d="M4 20c6-2 9-8 8-15 3 4 8 5 12 3-2 5 0 10 5 12-5 1-8 5-8 11-3-4-8-5-12-3 1-4-1-7-5-8z" fill="#1f6b3f"/><path d="M22 22c5-4 11-4 16-1-1-5 2-9 6-11-5-1-8-5-8-10-3 4-8 6-13 5 2 5 1 11-1 17z" fill="#2c8550"/><circle cx="22" cy="23" r="4" fill="#b3263a"/><circle cx="28" cy="25" r="3.4" fill="#cf3448"/><circle cx="25" cy="18" r="3" fill="#b3263a"/></svg>
+    <svg class="holly l" viewBox="0 0 46 34" aria-hidden="true"><path d="M4 20c6-2 9-8 8-15 3 4 8 5 12 3-2 5 0 10 5 12-5 1-8 5-8 11-3-4-8-5-12-3 1-4-1-7-5-8z" fill="#1f6b3f"/><path d="M22 22c5-4 11-4 16-1-1-5 2-9 6-11-5-1-8-5-8-10-3 4-8 6-13 5 2 5 1 11-1 17z" fill="#2c8550"/><circle cx="22" cy="23" r="4" fill="#b3263a"/><circle cx="28" cy="25" r="3.4" fill="#cf3448"/><circle cx="25" cy="18" r="3" fill="#b3263a"/></svg>
     <div class="logo"><img src="https://www.jotform.com/uploads/enmanuelf59/form_files/Captura%20de%20pantalla%202026-04-22%20160244.69fbcf54529891.59675446.jpg" alt="Aliado"></div>
     <svg class="check" viewBox="0 0 90 90"><circle cx="45" cy="45" r="40"/><path d="M28 46 l12 12 l22 -24"/></svg>
+    <div class="ribbon" id="ribbon">Happy Holidays</div>
     <h1>Encounter submitted!</h1>
     <div class="sub">Your session was recorded successfully.</div>
     <div class="stamp" id="stamp"></div>
@@ -49,13 +85,39 @@
   </div>
 <script>
   if (/[?&]t=tele(&|$)/.test(location.search)) { document.getElementById('safeMsg').textContent = 'The family will get an email to sign. Your hours will show in My Billing Hours once they sign. Until then, you will see it under Pending Encounters.'; }
+  var __q = location.search;
   try { history.replaceState(null, '', location.pathname); } catch (e) {}
   var now = new Date();
   document.getElementById('stamp').textContent = '\uD83D\uDCC5 ' + now.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }) + ' \u00B7 ' + now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
   var quotes = ['Thank you for the care you bring to every family.', 'Another visit, another step forward for a family.', 'Your work today makes a difference tomorrow.', 'Small moments create lasting change.', 'Hope grows through every connection.'];
   document.getElementById('quote').textContent = '\u201C' + quotes[Math.floor(Math.random() * quotes.length)] + '\u201D';
+
+  /* Holiday season: Dec 13-30 = Happy Holidays (snow), Dec 31-Jan 1 = Happy New Year (gold fireworks). Preview with ?fx=hol / ?fx=ny */
+  var fx = (__q.match(/[?&]fx=(hol|ny)/) || [])[1] || '';
+  var M = now.getMonth() + 1, D = now.getDate();
+  var season = fx || ((M === 12 && D >= 13 && D <= 30) ? 'hol' : ((M === 12 && D === 31) || (M === 1 && D === 1)) ? 'ny' : '');
+
+  if (season) {
+    document.body.classList.add('hol'); if (season === 'ny') document.body.classList.add('ny');
+    var hq = season === 'ny'
+      ? ['Here\u2019s to a new year of hope for every family we serve.', 'Thank you for all you gave our families this year.', 'Cheers to new beginnings and lasting change.']
+      : ['Thank you for bringing warmth to every family this season.', 'Your care is the best gift a family can receive.', 'Wishing you and your loved ones a peaceful season.'];
+    document.getElementById('quote').textContent = '\u201C' + hq[Math.floor(Math.random() * hq.length)] + '\u201D';
+    document.getElementById('ribbon').textContent = season === 'ny' ? 'Happy New Year' : 'Happy Holidays';
+    if (season === 'hol') {
+      var flakes = ['\u2744', '\u2745', '\u2746', '\u2022'];
+      var bc = ['#ffffff', '#ffffff', '#f3d27a', '#fff6d6'];
+      for (var j = 0; j < 46; j++) { var bb = document.createElement('div'); bb.className = 'burst'; bb.textContent = flakes[j % 3]; bb.style.color = bc[j % bc.length]; bb.style.left = Math.random() * 100 + 'vw'; bb.style.fontSize = (12 + Math.random() * 14) + 'px'; bb.style.animationDuration = (2.2 + Math.random() * 1.8) + 's'; bb.style.animationDelay = (Math.random() * 0.6) + 's'; document.body.appendChild(bb); }
+      for (var i = 0; i < 38; i++) { var f = document.createElement('div'); f.className = 'snow'; f.textContent = flakes[i % flakes.length]; f.style.left = Math.random() * 100 + 'vw'; f.style.fontSize = (8 + Math.random() * 14) + 'px'; f.style.opacity = (.45 + Math.random() * .5); f.style.animationDuration = (7 + Math.random() * 8) + 's'; f.style.animationDelay = (-Math.random() * 12) + 's'; document.body.appendChild(f); }
+    } else {
+      var gold = ['#f3d27a', '#c9a24b', '#fff6d6', '#ffffff'];
+      function boom(x, y) { for (var k = 0; k < 26; k++) { var p = document.createElement('div'); p.className = 'spark'; var a = k / 26 * 6.283, r = 60 + Math.random() * 70; p.style.left = x + 'px'; p.style.top = y + 'px'; p.style.background = gold[k % gold.length]; p.style.setProperty('--x', Math.cos(a) * r + 'px'); p.style.setProperty('--y', Math.sin(a) * r + 'px'); document.body.appendChild(p); setTimeout((function (q) { return function () { q.remove(); }; })(p), 1400); } }
+      [[.2,.22,300],[.8,.18,900],[.5,.1,1500],[.15,.75,2100],[.85,.7,2700]].forEach(function (b) { setTimeout(function () { boom(innerWidth * b[0], innerHeight * b[1]); }, b[2]); });
+    }
+  } else {
   var colors = ['#1a3a8f', '#3b5fc0', '#16a34a', '#f59e0b', '#7c3aed', '#ffffff'];
   for (var i = 0; i < 40; i++) { var c = document.createElement('div'); c.className = 'confetti'; c.style.left = Math.random() * 100 + 'vw'; c.style.background = colors[i % colors.length]; c.style.animationDuration = (2.2 + Math.random() * 1.8) + 's'; c.style.animationDelay = (Math.random() * 0.6) + 's'; document.body.appendChild(c); }
+  }
 </script>
 </body>
 </html>
