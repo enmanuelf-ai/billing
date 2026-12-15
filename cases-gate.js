@@ -37,8 +37,9 @@
     '</div>';
    (document.body||document.documentElement).appendChild(d);
    document.documentElement.style.visibility="";
-   var RK="cg-redir-"+WEEK,n=0;try{n=Number(sessionStorage.getItem(RK))||0;sessionStorage.setItem(RK,String(n+1));}catch(e){}
-   if(url&&n<3){try{window.top.location.href=url;}catch(e){}}
+   var RK="cg-last-"+WEEK,last=0,now=Date.now();try{last=Number(sessionStorage.getItem(RK))||0;}catch(e){}
+   /* no attempt cap: send them back to the question every time they open the Dashboard (only guard: not twice within 10s, avoids loops) */
+   if(url&&now-last>10000){try{sessionStorage.setItem(RK,String(now));}catch(e){}try{window.top.location.href=url;}catch(e){}}
   }
  }catch(e){}
 })();
