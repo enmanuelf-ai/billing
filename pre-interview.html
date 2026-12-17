@@ -1,0 +1,203 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Before your interview · Aliado Community Health</title>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#1A3A8F;--ink:#16224A;--txt:#3D4766;--mute:#6B7084;--line:#CFD6EA;--soft:#F4F6FC;--bg:#F0F3FA;--sun:#F6C744;--ok:#1F7A4D}
+body{font-family:Lato,Arial,sans-serif;background:var(--bg);color:#1F2433;padding:24px 16px;min-height:100vh}
+.wrap{max-width:600px;margin:0 auto}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 10px 30px rgba(22,34,74,.06)}
+.top{text-align:center;padding:22px 20px 12px}
+.top img{width:118px}
+.tag{font-size:12px;color:var(--mute);margin-top:4px}
+.prog{display:flex;gap:6px;padding:0 24px}
+.prog i{flex:1;height:6px;border-radius:6px;background:#E3E8F5;transition:background .3s}
+.prog i.on{background:var(--navy)}
+.stepn{font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--navy);padding:18px 0 0}
+.pane{display:none;padding:6px 24px 8px;animation:in .35s ease}
+.pane.on{display:block}
+@keyframes in{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+h1{font-size:26px;font-weight:900;color:var(--ink);line-height:1.15;margin-top:4px}
+.sub{font-size:15px;line-height:1.5;color:var(--txt);margin-top:8px}
+.q{font-size:15px;font-weight:900;color:var(--ink);margin:20px 0 10px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.tile{border:1.5px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;background:#fff;transition:all .15s;position:relative}
+.tile:hover{border-color:#9AA9D6;background:var(--soft)}
+.tile b{display:block;font-size:15px;color:var(--ink)}
+.tile span{display:block;font-size:12.5px;color:var(--mute);margin-top:3px;line-height:1.35}
+.tile .ic{font-size:22px;margin-bottom:6px}
+.tile.sel{border-color:var(--navy);background:#E9EEFB;box-shadow:0 0 0 3px rgba(26,58,143,.12)}
+.tile.sel:after{content:"✓";position:absolute;top:10px;right:12px;width:20px;height:20px;border-radius:50%;background:var(--navy);color:#fff;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);border-radius:999px;padding:9px 14px;font-size:14px;font-weight:700;color:var(--txt);cursor:pointer;background:#fff;transition:all .15s}
+.chip:hover{border-color:#9AA9D6;background:var(--soft)}
+.chip.sel{background:var(--navy);border-color:var(--navy);color:#fff}
+.chip.es.sel{background:var(--sun);border-color:var(--sun);color:var(--ink)}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.day{text-align:center;border:1.5px solid var(--line);border-radius:12px;padding:10px 0;font-weight:900;font-size:13px;color:var(--txt);cursor:pointer;background:#fff}
+.day:hover{background:var(--soft)}
+.day.sel{background:var(--navy);border-color:var(--navy);color:#fff}
+label{display:block;font-size:12px;font-weight:700;color:var(--mute);margin:12px 0 4px}
+input{width:100%;font:15px Lato,Arial;padding:12px 13px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:#1F2433}
+input:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(26,58,143,.12)}
+.row{display:flex;gap:10px}.row>div{flex:1;min-width:0}
+.range{margin-top:6px}
+.range output{display:block;font-size:30px;font-weight:900;color:var(--navy);text-align:center;margin-bottom:6px}
+.range input{padding:0;border:0;accent-color:var(--navy)}
+.range small{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-top:4px}
+.nav{display:flex;gap:10px;padding:18px 24px 24px}
+.btn{flex:1;font:900 15px Lato,Arial;padding:14px 18px;border-radius:14px;border:0;cursor:pointer;background:var(--navy);color:#fff;transition:background .15s}
+.btn:hover{background:#132c6e}
+.btn.ghost{flex:0 0 auto;background:#fff;color:var(--navy);border:1.5px solid var(--line)}
+.btn.ghost:hover{background:var(--soft)}
+.hint{font-size:12.5px;color:var(--mute);margin-top:8px}
+.done{text-align:center;padding:20px 24px 30px}
+.burst{width:96px;height:96px;margin:6px auto 14px;border-radius:50%;background:radial-gradient(circle,#E9EEFB 0,#E9EEFB 60%,transparent 61%);display:flex;align-items:center;justify-content:center;animation:pop .6s cubic-bezier(.2,1.6,.4,1)}
+.burst span{width:64px;height:64px;border-radius:50%;background:var(--ok);color:#fff;font-size:34px;font-weight:900;display:flex;align-items:center;justify-content:center}
+@keyframes pop{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
+.appt{margin:16px auto 0;max-width:380px;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:left}
+.appt small{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);font-weight:900}
+.appt b{font-size:17px;color:var(--ink)}
+.foot{text-align:center;font-size:12px;color:var(--mute);padding:18px 16px;line-height:1.6}
+@media(max-width:480px){h1{font-size:23px}.days{gap:4px}.day{font-size:12px}.row{flex-direction:column;gap:0}}
+.tile.sel,.chip.sel,.day.sel{}
+.err{display:none;margin:14px 24px 0;background:#FDECEC;border:1px solid #F3B9B9;color:#8A1F1F;border-radius:12px;padding:10px 12px;font-size:13.5px}
+.err.on{display:block}
+.btn[disabled]{opacity:.6;cursor:default}
+#othL{display:none}
+</style></head><body><div class="wrap"><div class="card">
+<div class="top"><img src="logo_s.png" alt="Aliado Community Health"><div class="tag">Partnering with families to build resilience and hope</div></div>
+<div class="prog" id="prog"><i></i><i></i><i></i><i></i></div>
+<div class="pane" data-s="1"><div class="stepn">Step 1 of 4 · About 2 minutes</div>
+<h1 id="hello">Let's get ready for your interview</h1>
+<p class="sub" id="intro">A few quick questions help us make the most of our time together.</p>
+<div class="q">What are you looking for?</div>
+<div class="tiles" data-one id="emp">
+<div class="tile" data-v="Full-time"><div class="ic">💼</div><b>Full-time</b><span>Salaried, with benefits</span></div>
+<div class="tile" data-v="Per diem"><div class="ic">🗓️</div><b>Per diem</b><span>Flexible, paid per service</span></div>
+<div class="tile" data-v="Part-time"><div class="ic">⏱️</div><b>Part-time</b><span>A set number of hours</span></div>
+</div>
+</div>
+<div class="pane" data-s="2"><div class="stepn">Step 2 of 4</div>
+<h1>When can you work?</h1>
+<div class="q">Days</div>
+<div class="days" id="days"><div class="day" data-v="Mon">M</div><div class="day" data-v="Tue">T</div><div class="day" data-v="Wed">W</div><div class="day" data-v="Thu">T</div><div class="day" data-v="Fri">F</div><div class="day" data-v="Sat">S</div><div class="day" data-v="Sun">S</div></div>
+<div class="q">Times of day</div>
+<div class="chips" id="times"><div class="chip" data-v="Morning">Morning</div><div class="chip" data-v="Afternoon">Afternoon</div><div class="chip" data-v="Evening">Evening</div></div>
+<div class="q">Hours per week</div>
+<div class="range"><output id="hv">20 hrs</output><input id="hours" type="range" min="4" max="40" step="2" value="20" oninput="document.getElementById('hv').textContent=this.value+' hrs'"><small><span>4</span><span>40</span></small></div>
+<div class="row"><div><label for="start">Earliest start date</label><input id="start" type="date"></div></div>
+</div>
+<div class="pane" data-s="3"><div class="stepn">Step 3 of 4</div>
+<h1>Where are you based?</h1>
+<label for="addr">Home address</label><input id="addr" placeholder="Street address" autocomplete="address-line1">
+<div class="row"><div><label for="city">City</label><input id="city" autocomplete="address-level2"></div><div><label for="st">State</label><input id="st" value="NJ" autocomplete="address-level1"></div><div><label for="zip">ZIP</label><input id="zip" inputmode="numeric" autocomplete="postal-code"></div></div>
+<div class="q">Counties you can work in</div>
+<div class="chips" id="counties"><div class="chip" data-v="Bergen">Bergen</div><div class="chip" data-v="Passaic">Passaic</div><div class="chip" data-v="Hudson">Hudson</div><div class="chip" data-v="Essex">Essex</div><div class="chip" data-v="Union">Union</div><div class="chip" data-v="Morris">Morris</div></div>
+<div class="q">Do you have a car to visit families?</div>
+<div class="chips" data-one id="car"><div class="chip" data-v="Yes">Yes</div><div class="chip" data-v="No">No</div></div>
+<div class="q">Languages you speak fluently</div>
+<div class="chips" id="langs"><div class="chip" data-v="English">English</div><div class="chip es" data-v="Spanish">Spanish</div><div class="chip" data-v="Portuguese">Portuguese</div><div class="chip" data-v="Creole">Creole</div><div class="chip" data-v="Arabic">Arabic</div><div class="chip" data-v="Other" id="othC">+ Other</div></div>
+<div id="othL"><label for="oth">Other language(s)</label><input id="oth" placeholder="e.g., French, Polish"></div>
+</div>
+<div class="pane" data-s="4"><div class="stepn">Step 4 of 4</div>
+<h1>Your pay expectations</h1>
+<p class="sub" id="payIntro"></p>
+<div class="range"><output id="pv"></output><input id="pay" type="range" oninput="payLabel()"><small><span id="pmin"></span><span id="pmax"></span></small></div>
+<label for="notes">Anything else we should know before we meet? (optional)</label><input id="notes" placeholder="e.g., current job, notice period, schedule needs">
+</div>
+<div class="pane" data-s="5"><div class="done">
+<div class="burst"><span>✓</span></div>
+<h1 id="thanks">Thank you!</h1>
+<p class="sub">We've got everything we need. See you at your interview.</p>
+<div class="appt" id="apptBox"><small>Your interview</small><b id="apptT"></b><div class="hint">The meeting details are in your invitation email.</div></div>
+</div></div>
+<div class="err" id="err"></div>
+<div class="nav" id="nav"><button class="btn ghost" id="back" onclick="go(-1)">Back</button><button class="btn" id="next" onclick="go(1)">Continue</button></div>
+<div class="foot">Questions? Call Aliado at (201) 620-6440 · info@aliadocommunityhealth.com</div>
+</div></div>
+<script>
+var FLOW='https://default5c737bedc35d48c39a6d89e766c7c7.03.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/28/workflows/10f0077f411446329aa7979a3089f00b/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=QkWtjSgr53X4JO4lqdSMF5mhDTHxzo1hJ57SrI5WRfs';
+var LOGO='';fetch('logo_s.png').then(function(r){return r.blob()}).then(function(b){var fr=new FileReader();fr.onload=function(){LOGO=String(fr.result).split(',')[1]||''};fr.readAsDataURL(b)}).catch(function(){});
+function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function pills(a,es){return (a||[]).map(function(v){var y=es&&v==='Spanish';return '<span style="display:inline-block;padding:3px 10px;margin:1px 4px 1px 0;border-radius:10px;font-size:9pt;font-weight:bold;background:'+(y?'#F6C744':'#E9EEFB')+';color:'+(y?'#16224A':'#1A3A8F')+'">'+esc(v)+'</span>'}).join('')||'—'}
+function daysRow(sel){var D=[['M','Mon'],['T','Tue'],['W','Wed'],['T','Thu'],['F','Fri'],['S','Sat'],['S','Sun']];return D.map(function(d){var on=(sel||[]).indexOf(d[1])>=0;return '<span style="display:inline-block;width:24px;text-align:center;padding:3px 0;margin-right:3px;border-radius:5px;font-size:8.5pt;font-weight:bold;border:1px solid '+(on?'#1A3A8F':'#CFD6EA')+';background:'+(on?'#1A3A8F':'#FFFFFF')+';color:'+(on?'#FFFFFF':'#9AA3BA')+'">'+d[0]+'</span>'}).join('')}
+function row(l,v){return '<tr><td style="width:36%;padding:6px 4px;border-bottom:1px solid #EEF1F8;color:#6B7084;font-weight:bold;font-size:10pt;vertical-align:top">'+l+'</td><td style="padding:6px 4px;border-bottom:1px solid #EEF1F8;font-size:10.5pt;vertical-align:top">'+v+'</td></tr>'}
+function h2(t){return '<div style="font-size:9pt;letter-spacing:1.5px;text-transform:uppercase;color:#1A3A8F;font-weight:bold;margin:16px 0 4px;padding-bottom:4px;border-bottom:2px solid #E3E8F5">'+t+'</div>'}
+function box(l,v){return '<td style="width:33%;padding:0 4px"><div style="border:1px solid #CFD6EA;border-radius:8px;padding:8px 10px"><div style="font-size:7.5pt;letter-spacing:1px;text-transform:uppercase;color:#6B7084;font-weight:bold">'+l+'</div><div style="font-size:10.5pt;color:#16224A;font-weight:bold">'+esc(v||'—')+'</div></div></td>'}
+function buildPdfHtml(d,LOGO){
+var name=esc(d.first+' '+d.last);
+return '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Pre-Interview Profile</title></head><body style="font-family:Arial,Helvetica,sans-serif;color:#1F2433;margin:0">'
++'<div style="text-align:center">'+(LOGO?'<img src="data:image/png;base64,'+LOGO+'" width="105" height="105">':'<div style="font-size:16pt;font-weight:bold;color:#1A3A8F">ALIADO</div>')+'<div style="font-size:8.5pt;color:#6B7084">Partnering with families to build resilience and hope</div></div>'
++'<table width="100%" cellspacing="0" cellpadding="0" style="margin-top:10px;background:#1A3A8F;border-radius:10px"><tr><td style="padding:14px 18px;color:#FFFFFF"><div style="font-size:8pt;letter-spacing:1.5px;text-transform:uppercase;color:#C9D4F2">Pre-Interview Profile</div><div style="font-size:17pt;font-weight:bold;color:#FFFFFF">'+name+'</div></td><td style="padding:14px 18px;color:#FFFFFF;text-align:right;font-size:9.5pt;vertical-align:bottom">Position: <b>'+esc(d.position)+'</b><br>Interview: <b>'+esc(d.interview||'—')+'</b></td></tr></table>'
++'<table width="100%" cellspacing="0" cellpadding="0" style="margin:12px 0 2px"><tr>'+box('Email',d.email)+box('Phone',d.phone)+box('Candidate ID',d.cid)+'</tr></table>'
++h2("What they're looking for")+'<table width="100%" cellspacing="0" cellpadding="0">'+row('Employment type','<b>'+esc(d.emp)+'</b>')+'</table>'
++h2('Availability')+'<table width="100%" cellspacing="0" cellpadding="0">'+row('Days',daysRow(d.days))+row('Times of day',pills(d.times))+row('Hours per week','<b>'+esc(d.hours)+' hrs</b>')+row('Earliest start date',esc(d.startText))+'</table>'
++h2('Location &amp; languages')+'<table width="100%" cellspacing="0" cellpadding="0">'+row('Home address',esc(d.addr+', '+d.city+', '+d.state+' '+d.zip))+row('Counties',pills(d.counties))+row('Car to visit families',esc(d.car))+row('Languages',pills(d.langs,true))+'</table>'
++h2('Pay expectation')+'<div style="font-size:20pt;font-weight:bold;color:#1A3A8F">'+esc(d.payText)+'</div>'
++(d.notes?h2('Notes from candidate')+'<div style="background:#F4F6FC;border:1px solid #CFD6EA;border-radius:8px;padding:10px 12px;font-size:10.5pt">'+esc(d.notes)+'</div>':'')
++'<table width="100%" style="margin-top:22px;border-top:1px solid #E3E8F5;font-size:8pt;color:#6B7084"><tr><td style="padding-top:6px">Submitted '+esc(d.submitted)+'</td><td style="padding-top:6px;text-align:right">Aliado Community Health · Confidential–hiring use only</td></tr></table>'
++'</body></html>';}
+var P=new URLSearchParams(location.search);
+var C={cid:P.get('cid')||'',first:P.get('first')||'',last:P.get('last')||'',email:P.get('email')||'',phone:P.get('phone')||'',position:P.get('pos')||'',interview:P.get('when')||''};
+var s=1,busy=false,KEY='aliado-pi-'+(C.cid||C.email);
+function $(i){return document.getElementById(i)}
+function sel(id){return [].map.call($(id).querySelectorAll('.sel'),function(e){return e.getAttribute('data-v')})}
+function one(id){return sel(id)[0]||''}
+function T(e,t){e.textContent=t}
+(function init(){
+if(C.first){T($('hello'),'Hi '+C.first+'! Let\'s get ready for your interview');T($('thanks'),'Thank you, '+C.first+'!')}
+var intro=$('intro');intro.textContent='';
+if(C.position||C.interview){intro.appendChild(document.createTextNode("You're interviewing"));
+if(C.position){intro.appendChild(document.createTextNode(' for '));var b=document.createElement('b');b.textContent=C.position;intro.appendChild(b)}
+if(C.interview){intro.appendChild(document.createTextNode(' on '));var b2=document.createElement('b');b2.textContent=C.interview;intro.appendChild(b2)}
+intro.appendChild(document.createTextNode('. A few quick questions help us make the most of our time together.'))}
+else intro.textContent='A few quick questions help us make the most of our time together.';
+if(C.interview)T($('apptT'),C.interview);else $('apptBox').style.display='none';
+try{if(localStorage.getItem(KEY)){s=5}}catch(e){}
+})();
+document.querySelectorAll('.tile,.chip,.day').forEach(function(el){el.addEventListener('click',function(){var g=el.parentElement;if(g.hasAttribute('data-one'))g.querySelectorAll('.sel').forEach(function(x){if(x!==el)x.classList.remove('sel')});el.classList.toggle('sel');if(el.id==='othC')$('othL').style.display=el.classList.contains('sel')?'block':'none';hideErr()})});
+function isFT(){return one('emp')==='Full-time'}
+function setupPay(){var r=$('pay'),ft=isFT();var emp=one('emp').toLowerCase();
+$('payIntro').textContent=ft?"Since you're looking for full-time, tell us your expected annual salary. This stays between you and our hiring team.":"Since you're looking for "+emp+", tell us your expected hourly rate. This stays between you and our hiring team.";
+if(r.dataset.mode!==(ft?'a':'h')){r.dataset.mode=ft?'a':'h';if(ft){r.min=45000;r.max=120000;r.step=2500;r.value=65000;T($('pmin'),'$45k');T($('pmax'),'$120k+')}else{r.min=25;r.max=120;r.step=5;r.value=50;T($('pmin'),'$25');T($('pmax'),'$120+')}}
+payLabel()}
+function payText(){var v=+$('pay').value;return isFT()?'$'+v.toLocaleString('en-US')+' / year':'$'+v+' / hour'}
+function payLabel(){T($('pv'),payText().replace(' / hour',' / hr').replace(' / year',' / yr'))}
+function bucket(){var v=+$('pay').value;if(isFT()){return v<55000?'Under $55,000':v<70000?'$55,000–$70,000':v<85000?'$70,000–$85,000':v<100000?'$85,000–$100,000':'$100,000+'}return v<30?'Under $30/hour':v<40?'$30–$40/hour':v<50?'$40–$50/hour':v<60?'$50–$60/hour':v<75?'$60–$75/hour':'$75+/hour'}
+function err(m){var e=$('err');e.textContent=m;e.classList.add('on')}
+function hideErr(){$('err').classList.remove('on')}
+function check(){
+if(s===1&&!one('emp'))return 'Please choose what you are looking for.';
+if(s===2){if(!sel('days').length)return 'Please choose at least one day.';if(!sel('times').length)return 'Please choose at least one time of day.';if(!$('start').value)return 'Please choose your earliest start date.'}
+if(s===3){if(!$('addr').value.trim()||!$('city').value.trim()||!$('zip').value.trim())return 'Please enter your home address, city and ZIP.';if(!sel('counties').length)return 'Please choose at least one county.';if(!one('car'))return 'Please tell us if you have a car.';if(!sel('langs').length)return 'Please choose at least one language.'}
+return ''}
+function show(){document.querySelectorAll('.pane').forEach(function(p){p.classList.toggle('on',+p.dataset.s===s)});
+document.querySelectorAll('#prog i').forEach(function(b,i){b.classList.toggle('on',i<Math.min(s,4))});
+$('nav').style.display=s===5?'none':'flex';$('back').style.visibility=s===1?'hidden':'visible';
+T($('next'),s===4?'Submit':'Continue');if(s===4)setupPay()}
+function go(d){hideErr();if(busy)return;if(d>0){var m=check();if(m)return err(m);if(s===4)return submit()}s=Math.max(1,Math.min(4,s+d));show();window.scrollTo(0,0)}
+function langs(){var l=sel('langs').filter(function(x){return x!=='Other'});var o=$('oth').value.trim();if(sel('langs').indexOf('Other')>=0&&o)o.split(/\s*,\s*/).forEach(function(x){if(x)l.push(x)});return l}
+function fmtDate(v){var p=v.split('-');var d=new Date(+p[0],+p[1]-1,+p[2]);return d.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})}
+function submit(){
+busy=true;var b=$('next');b.disabled=true;T(b,'Sending…');
+var now=new Date();
+var d={cid:C.cid,first:C.first,last:C.last,email:C.email,phone:C.phone,position:C.position,interview:C.interview,emp:one('emp'),days:sel('days'),times:sel('times'),hours:$('hours').value,startText:fmtDate($('start').value),addr:$('addr').value.trim(),city:$('city').value.trim(),state:$('st').value.trim(),zip:$('zip').value.trim(),counties:sel('counties'),car:one('car'),langs:langs(),payText:payText(),notes:$('notes').value.trim(),submitted:now.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})+' · '+now.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})};
+var f=new URLSearchParams();function a(k,v){if(v!==''&&v!=null)f.append('submission['+k+']',v)}
+a('3][first',d.first);a('3][last',d.last);a('34',d.email);a('4][full',d.phone);
+a('5][addr_line1',d.addr);a('5][city',d.city);a('5][state',d.state);a('5][postal',d.zip);
+var pos={'Clinical Supervisor':1,'Intensive in Community (IIC)':1,'Behavioral Assistant':1,'Mentor':1};
+var p7=/IIC|Clinician/i.test(d.position)?'Intensive in Community (IIC)':/Behavioral/i.test(d.position)?'Behavioral Assistant':d.position;if(pos[p7])a('7',p7);
+d.langs.forEach(function(x){if(['English','Spanish','Portuguese','Creole'].indexOf(x)>=0)f.append('submission[11][]',x)});
+a('17',d.car);a('21',{'Full-time':'Full-Time','Part-time':'Part-Time','Per diem':'Per Diem'}[d.emp]);
+var sp=$('start').value.split('-');a('23][month',sp[1]);a('23][day',sp[2]);a('23][year',sp[0]);
+a(isFT()?'31':'32',bucket());
+a('35',d.cid);a('36',d.position);a('37',d.days.join(', '));a('38',d.times.join(', '));a('39',d.hours);a('40',d.counties.join(', '));a('41',d.payText);a('42',(d.notes?d.notes+' | ':'')+'Languages: '+d.langs.join(', '));
+var nm=(d.first+' '+d.last).trim()||d.email||'Candidate';var day=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
+fetch(FLOW,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({form:f.toString(),html:buildPdfHtml(d,LOGO),folder:nm,file:'Pre-Interview Profile - '+nm+' - '+day+'.pdf'})})
+.then(function(r){if(!r.ok)throw 0;try{localStorage.setItem(KEY,'1')}catch(e){}s=5;show();window.scrollTo(0,0)})
+.catch(function(){busy=false;b.disabled=false;T(b,'Submit');err('We could not send your answers. Please check your connection and try again, or call us at (201) 620-6440.')});
+}
+var t=new Date();t.setDate(t.getDate()+14);$('start').min=new Date().toISOString().slice(0,10);
+show();
+</script></body></html>
