@@ -74,6 +74,17 @@ a{color:inherit;text-decoration:none}
 .hrs{font-weight:700;margin-top:2px}.hrs.low{color:var(--red)}
 .bar{height:6px;background:#e4ebf3;border-radius:4px;margin:6px 0 4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--blue)}
 .bar.low i{background:#c0392b}
+.op{margin:12px 16px 0;border:1.5px solid #cfe0f4;background:#f4f8fd;border-radius:14px;padding:12px 14px}
+.op .k{font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--blue);margin-bottom:8px}
+.opr{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid #dde7f3}
+.opr:first-of-type{border-top:0;padding-top:0}
+.opn{font-weight:700;font-size:15px;color:var(--ink)}
+.ops{display:inline-block;font-size:11.5px;font-weight:700;color:#fff;background:var(--navy);border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:1px}
+.opm{font-size:12.5px;color:var(--mut);margin-top:2px}
+.opb{display:flex;gap:6px;flex-shrink:0}
+.opb a{font-size:12.5px;font-weight:700;color:var(--blue);background:#fff;border:1.5px solid #c9d8ef;border-radius:10px;padding:6px 10px;transition:background .15s,color .15s}
+.opb a:hover{background:var(--blue);color:#fff;border-color:var(--blue)}
+.opb a.off{opacity:.4;pointer-events:none}
 .notes{border-top:1px solid var(--line)}
 .notes.none summary{color:#9aa8b5;cursor:default}.notes.none summary:hover{background:none}
 .notes summary{list-style:none;padding:11px 16px;font-weight:700;color:var(--blue);font-size:13.5px;cursor:pointer}
@@ -160,6 +171,7 @@ function call(extra,pass){
 function take(d){
  var x=d.x||{t:"",s:[],pc:[],sc:[],ps:[],hu:[]};
  var t=today();
+ S.others=d.others||[];S.staff=d.staff||[];
  S.cases=(d.cases||[]).map(function(c){
   var y=String(c.caseId||"").trim(), as=pdate(c.authStart), ae=pdate(c.authEnd);
   var units=parseFloat(String(c.units||"").replace(/[^\d.]/g,""))||0, tot=units/4;
@@ -211,6 +223,17 @@ function list(){
 function todoHtml(k,i){var n=k.todo.length;if(!n)return '<div class="todo l0">✓ All set — nothing pending</div>';var j=(k.ti||0)%n,t=k.todo[j];
  return '<div class="todo l'+t.lv+'" data-a="todo" data-i="'+i+'"><span>'+(t.lv===1?"! ":"• ")+esc(t.tx)+'</span><span class="n">'+(n>1?(j+1)+"/"+n+" ›":"")+'</span></div>'}
 function rot(b,k){k.ti=((k.ti||0)+1);var i=S.cases.indexOf(k);b.outerHTML=todoHtml(k,i);list()}
+function opHtml(k){
+ if(!/^sakima gonzalez$/i.test(CLIN))return "";
+ var L=(S.others||[]).filter(function(o){return String(o.yid)===String(k.y)});
+ if(!L.length)return "";
+ return '<div class="op"><div class="k">Other Aliado providers with this family</div>'+L.map(function(o){
+  var st=(S.staff||[]).filter(function(x){return String(x.name).toLowerCase()===String(o.clin).toLowerCase()})[0]||{};
+  var since="";try{if(o.since){var dd=new Date(o.since);if(!isNaN(dd))since="Since "+dd.toLocaleDateString("en-US",{month:"short",day:"numeric",timeZone:"UTC"})}}catch(e){}
+  var meta=[since,st.sup?"Supervisor: "+st.sup:""].filter(Boolean).join(" · ");
+  return '<div class="opr"><div><div class="opn">'+esc(o.clin)+(st.cred?", "+esc(st.cred):"")+(o.svc?'<span class="ops">'+esc(o.svc)+'</span>':'')+'</div>'+(meta?'<div class="opm">'+esc(meta)+'</div>':'')+'</div>'+
+  '<div class="opb"><a class="'+(st.phone?'':'off')+'" href="tel:'+esc(String(st.phone||"").replace(/[^0-9+]/g,""))+'">Call</a><a class="'+(st.email?'':'off')+'" href="mailto:'+esc(st.email||"")+'">Email</a></div></div>'}).join("")+'</div>';
+}
 function card(k){
  var i=S.cases.indexOf(k),c=k.c,svc=String(c.service||"").trim();
  var low=(k.tot&&k.left<=Math.max(2,k.tot/5))||k.dl<0, pct=k.tot?Math.min(100,k.left/k.tot*100):0;
@@ -229,6 +252,7 @@ function card(k){
  '<div class="cell"><div class="k">Care manager</div><div class="v one">'+esc(c.cmName||"—")+'</div>'+(c.cmAgency?'<div class="mut one">'+esc(c.cmAgency)+'</div>':'')+(c.cmPhone?'<a class="lnk" href="'+esc(c.callCM||("tel:"+c.cmPhone))+'">'+esc(c.cmPhone)+'</a>':'')+'</div>'+
  '<div class="cell"><div class="k">Next session</div>'+(ns?'<div class="v">'+fmt(ns.f,{weekday:"short",month:"short",day:"numeric"})+'</div><div class="mut">'+t12(ns.i)+' – '+t12(ns.e)+(k.ses.length>1?' · '+(k.ses.length-1)+' more':'')+'</div>':'<div class="v mut">Not scheduled</div><a class="lnk" href="javascript:void 0" data-a="sch" data-i="'+i+'">Schedule now →</a>')+'</div>'+
  '</div>'+
+ opHtml(k)+
  '<div class="notes'+(c.notes?'':' none')+'"><summary'+(c.notes?' data-a="notes" data-i="'+i+'"':'')+'>'+(c.notes?'Referral notes ›':'No referral notes')+'</summary></div>'+
  '<div class="acts">'+(c.encounter?'<a class="start" href="'+esc(c.encounter)+'" target="_blank" rel="noopener">Start Encounter</a>':'')+
  '<div class="row4"><button class="b p" data-a="sch" data-i="'+i+'">Schedule</button>'+
