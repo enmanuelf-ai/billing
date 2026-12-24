@@ -248,7 +248,7 @@ function render(){
  }
  app.innerHTML=h+'</div>';
 }
-var F={s:"",e:"",note:""};
+var F={s:"",e:"",note:"",att:false};
 function renderReq(isS){var me=S.me;
  var a=pd(F.s),b=pd(F.e),days=dayList(a,b),hr=days.reduce(function(x,y){return x+y.h},0),t=today(),err="",warn="";
  if(!a||!b)err="Pick the first and last day.";
@@ -266,7 +266,7 @@ function renderReq(isS){var me=S.me;
   else if(hr===0)err="There are no workdays in those dates.";
   else if(overlap(a,b,["request","sick"]))err="These dates overlap another request.";
   else if(s.used+s.pend+hr>40)err="Sick time is limited to 40 hours per year. You have "+nf(Math.max(0,40-s.used-s.pend),1)+" h left this year (incl. pending).";
-  else if(!F.note.trim())err="Write the reason.";
+  else if(!F.att)err="Please confirm this sick time is for a covered purpose.";
   if(!err){var w=[];if(a<s.elig)w.push("Your sick time is available from "+fmt(s.elig)+". You can still send this request — your supervisor will decide.");if(hr>s.av-s.pend)w.push("This is more than your available sick time ("+nf(Math.max(0,s.av-s.pend),1)+" h). Your supervisor will decide.");warn=w.join("<br>")}
  }
  var g=a&&days.length?weekGoal(a,days):PR().goal, p2=isS?null:pto();
@@ -278,7 +278,7 @@ function renderReq(isS){var me=S.me;
  '<div class="bk">'+PR().parts.map(function(x){return '<span>'+x[0]+'<b>'+nf(hr*x[1])+' h</b></span>'}).join("")+'</div></div>'+
  '<div class="sum"><span>Contact goal that week</span><b>'+PR().goal+' h → '+nf(g,1)+' h</b></div>'+
  (isS?'<div class="sum"><span>Sick time after approval</span><b style="color:var(--teal)">'+nf(Math.max(0,sick().av-sick().pend-hr),1)+' h</b></div>':'<div class="sum"><span>Balance after approval</span><b style="color:var(--grn)">'+nf(p2.av-p2.pend-hr)+' h</b></div>')+'</div>'+
- '<div class="card"><div class="fld'+(isS?" sk":"")+'"><label>'+(isS?"Reason":"Note for your supervisor (optional)")+'</label><textarea id="fN" placeholder="'+(isS?"e.g. Fever, doctor appointment":"e.g. Family trip")+'">'+esc(F.note)+'</textarea></div>'+
+ '<div class="card"><div class="fld'+(isS?" sk":"")+'"><label>'+(isS?"Reason (optional)":"Note for your supervisor (optional)")+'</label><textarea id="fN" placeholder="'+(isS?"You don\u2019t have to share details":"e.g. Family trip")+'">'+esc(F.note)+'</textarea></div>'+(isS?'<label class="att" style="display:flex;gap:10px;align-items:flex-start;margin:12px 0 4px;font-size:14px;line-height:1.4;cursor:pointer"><input type="checkbox" id="fA" style="margin-top:3px;width:18px;height:18px;accent-color:var(--teal)"'+(F.att?" checked":"")+'><span>I confirm this sick time is for a purpose covered by the New Jersey Earned Sick Leave Law.</span></label>':'')+
  '<div class="appr"><div class="av2">'+esc(ini(me.appr))+'</div><div><b>'+esc(me.appr||"Your supervisor")+'</b><small>Will get an email to approve</small></div></div></div>'+
  (warn?'<div class="msg w">'+warn+'</div>':'')+(err&&(F.s||F.e||F.note)?'<div class="msg e">'+esc(err)+'</div>':'')+
  '<button class="cta'+(isS?" sick":"")+'" id="send"'+(err||S.busy?" disabled":"")+'>'+(S.busy?"Sending…":(isS?"Send to my supervisor":"Send request"))+'</button>'+
@@ -289,16 +289,17 @@ function renderReq(isS){var me=S.me;
  fe.onchange=function(){F.e=fe.value;renderReq(isS)};
  fn.oninput=function(){F.note=fn.value};
  fn.onchange=function(){renderReq(isS)};
+ var fa=document.getElementById("fA");if(fa)fa.onchange=function(){F.note=fn.value;F.att=fa.checked;renderReq(isS)};
  var sb=document.getElementById("send");
  sb.onclick=function(){F.note=fn.value;if(err||S.busy){renderReq(isS);return}send(isS,a,b,days,hr)};
 }
 function send(isS,a,b,days,hr){var me=S.me,dates=fmtS(a)+(b>a?" – "+fmtS(b):"");
  var P;
  if(!isS){var p=pto();P={name:me.name,initials:ini(me.name),started:me.start?fmt(me.start):"",start:iso(a),end:iso(b),days:nf(hr/8),hours:nf(hr),balNow:nf(p.av),balAfter:nf(p.av-p.pend-hr),contact:nf(hr*.65),paper:nf(hr*.25),self:nf(hr*.1),approver:me.appr,approverEmail:me.apprEmail,note:F.note.trim(),dates:dates,breakdown:"Contact "+nf(hr*.65)+" · Paperwork "+nf(hr*.25)+" · Self-care "+nf(hr*.1)+" h"}}
- else {var s=sick();P={kind:"sick",name:me.name,first:first(me.name),initials:ini(me.name),started:me.start?fmt(me.start):"",start:iso(a),end:iso(b),days:nf(hr/8),hours:nf(hr),dates:dates,note:F.note.trim(),approver:me.appr,approverEmail:me.apprEmail,sickAvail:nf(s.av,1),sickEarned:nf(s.earn,1),sickUsed:nf(s.used,1),early:a<s.elig?fmt(s.elig):"",over:hr>s.av-s.pend?"requests "+nf(hr,1)+" h; available "+nf(Math.max(0,s.av-s.pend),1)+" h (incl. pending).":"",contact:nf(hr*.65),paper:nf(hr*.25),self:nf(hr*.1)}}
+ else {var s=sick();P={kind:"sick",name:me.name,first:first(me.name),initials:ini(me.name),started:me.start?fmt(me.start):"",start:iso(a),end:iso(b),days:nf(hr/8),hours:nf(hr),dates:dates,note:(F.note.trim()||"(No reason provided)")+" \u00b7 Employee confirmed a purpose covered by the NJ Earned Sick Leave Law",attested:"Yes",approver:me.appr,approverEmail:me.apprEmail,sickAvail:nf(s.av,1),sickEarned:nf(s.earn,1),sickUsed:nf(s.used,1),early:a<s.elig?fmt(s.elig):"",over:hr>s.av-s.pend?"requests "+nf(hr,1)+" h; available "+nf(Math.max(0,s.av-s.pend),1)+" h (incl. pending).":"",contact:nf(hr*.65),paper:nf(hr*.25),self:nf(hr*.1)}}
  S.busy=true;renderReq(isS);
  fetch(BASE_R+"&sig="+encodeURIComponent(KR)+WHO+"&p="+encodeURIComponent(JSON.stringify(P)),{referrerPolicy:"no-referrer"}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.text()}).then(function(){
-  S.busy=false;F={s:"",e:"",note:""};S.view="home";S.tab="reqs";
+  S.busy=false;F={s:"",e:"",note:"",att:false};S.view="home";S.tab="reqs";
   S.L.push({id:"",type:isS?"sick":"request",status:"Pending",st:a,en:b,entry:today(),days:hr/8,hours:hr,note:P.note,by:""});
   render();toast((isS?"Sick time request sent to ":"Request sent to ")+(me.appr||"your supervisor"),"ok");setTimeout(loadQuiet,4000);
  }).catch(function(){S.busy=false;renderReq(isS);toast("Could not send the request. Please try again.","er")});
@@ -307,7 +308,7 @@ function loadQuiet(){fetch(BASE_L+"&sig="+encodeURIComponent(KL)+WHO,{referrerPo
 var tT;function toast(m,t){var el=document.getElementById("toast");document.getElementById("tMsg").textContent=m;document.getElementById("tIc").textContent=t==="er"?"!":"✓";el.className="toast on"+(t==="er"?" er":"");clearTimeout(tT);tT=setTimeout(function(){el.className="toast"+(t==="er"?" er":"")},3600)}
 app.addEventListener("click",function(ev){var b=ev.target.closest("[data-tab],[data-go]");if(!b)return;
  if(b.dataset.tab){S.tab=b.dataset.tab;S.view="home";render()}
- else if(b.dataset.go){var g=b.dataset.go;if(g==="home"){S.view="home";render()}else{F={s:"",e:"",note:""};S.view=g;render()}window.scrollTo(0,0)}});
+ else if(b.dataset.go){var g=b.dataset.go;if(g==="home"){S.view="home";render()}else{F={s:"",e:"",note:"",att:false};S.view=g;render()}window.scrollTo(0,0)}});
 load();
 })();
 </script>
