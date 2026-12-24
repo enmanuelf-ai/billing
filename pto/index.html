@@ -168,12 +168,17 @@ function pto(){var me=S.me,t=today();var mo=(t.getFullYear()*12+t.getMonth())-(m
  var exp=sumL(function(x){return x.type==="expire"});
  var pend=sumL(function(x){return x.type==="request"&&x.status==="Pending"});
  return {earn:earn,used:used,exp:exp,pend:pend,av:earn-used-exp,elig:addD(me.start,90),next:rate(Math.max(0,mo))}}
-function sick(){var me=S.me,t=today(),ys=new Date(t.getFullYear(),0,1);var from=me.start>ys?me.start:ys;
- var off=sumL(function(x){return (x.type==="request"||x.type==="sick")&&x.status==="Approved"&&x.st&&x.st>=ys&&x.st<=t});
- var earn=Math.min(40,Math.round(Math.max(0,diffD(from,t)*40/7-off)/30*10)/10);
- var used=sumL(function(x){return x.type==="sick"&&x.status==="Approved"&&x.st&&x.st>=ys});
+function sick(){var me=S.me,t=today(),Y=t.getFullYear();
+ function acc(y,until){var ys=new Date(y,0,1),ye=new Date(y,11,31),to=until<ye?until:ye,from=me.start>ys?me.start:ys;if(!from||to<from)return 0;
+  var off=sumL(function(x){return (x.type==="request"||x.type==="sick")&&x.status==="Approved"&&x.st&&x.st>=ys&&x.st<=to});
+  return Math.min(40,Math.round(Math.max(0,diffD(from,to)*40/7-off)/30*10)/10)}
+ function usedY(y){var ys=new Date(y,0,1),ye=new Date(y,11,31);return sumL(function(x){return x.type==="sick"&&x.status==="Approved"&&x.st&&x.st>=ys&&x.st<=ye})}
+ var carry=0,y0=me.start?me.start.getFullYear():Y;for(var y=y0;y<Y;y++){carry=Math.max(0,Math.min(40,carry+acc(y,new Date(y,11,31))-usedY(y)))}
+ var earn=acc(Y,t);
+ var used=sumL(function(x){return x.type==="sick"&&x.status==="Approved"&&x.st&&x.st>=new Date(Y,0,1)});
  var pend=sumL(function(x){return x.type==="sick"&&x.status==="Pending"});
- return {earn:earn,used:used,pend:pend,av:earn-used,elig:addD(me.start,90)}}
+ var av=Math.min(carry+earn,40)-used;
+ return {earn:earn,carry:carry,used:used,pend:pend,av:av,elig:addD(me.start,90)}}
 function dayList(a,b){var out=[];if(!a||!b||b<a||diffD(a,b)>60)return out;for(var i=0;i<=diffD(a,b);i++){var d=addD(a,i),hol=S.Hol[iso(d)];var f=hol?hol.f:0;out.push({d:d,h:8*(1-f),hol:hol?hol.n||"Holiday":""})}return out}
 function overlap(a,b,types){return S.L.some(function(x){return types.indexOf(x.type)>=0&&(x.status==="Pending"||x.status==="Approved")&&x.st&&x.en&&x.st<=b&&x.en>=a})}
 function weekGoal(a,days){var w0=addD(a,-wk(a)),w6=addD(w0,6),off=0;
@@ -208,9 +213,9 @@ function render(){
   rowH("☀️","<b>Full days (8 h)</b>, weekends included · company holidays don't count.")+
   rowH("✉️","Sent to your supervisor — you get an email with the decision.")+
   rowH("🎯","Each PTO day lowers that week's goals in <b>My Billing Hours</b> <span class='s'>("+dayTxt()+")</span>.")+'</div>';
- } else if(S.tab==="sick"){var s=sick(),t2=today();var stot=Math.max(s.earn,0.0001);
+ } else if(S.tab==="sick"){var s=sick(),t2=today();var stot=Math.max(Math.min(40,s.earn+s.carry),0.0001);
   h+='<div class="card"><div class="kick">Sick time available</div><div class="big" style="color:var(--teal)">'+nf(Math.max(0,s.av-s.pend),1)+'<small>hours</small></div>'+
-  '<span class="pill t">'+nf(s.earn,1)+' h earned this year · max 40 h</span>'+
+  '<span class="pill t">'+(s.carry>0?nf(s.carry,1)+' h carried over · ':'')+nf(s.earn,1)+' h earned this year · max 40 h per year</span>'+
   (t2<s.elig?'<div class="msg w" style="margin:12px 0 0">Your sick time is available from <b>'+fmtL(s.elig)+'</b>. In an emergency before that date, your supervisor can still approve it.</div>':'')+
   '<div class="bar"><i style="width:'+Math.min(100,s.used/stot*100)+'%;background:var(--teal)"></i><i style="width:'+Math.min(100,s.pend/stot*100)+'%;background:#f0b23a"></i><i style="width:'+Math.max(0,(s.av-s.pend)/stot*100)+'%;background:#7fd1c7"></i></div>'+
   '<div class="leg"><span><i class="dot" style="background:var(--teal)"></i>Used <b>'+nf(s.used,1)+' h</b></span><span><i class="dot" style="background:#f0b23a"></i>Pending <b>'+nf(s.pend,1)+' h</b></span><span><i class="dot" style="background:#7fd1c7"></i>Available <b>'+nf(Math.max(0,s.av-s.pend),1)+' h</b></span></div></div>'+
