@@ -184,7 +184,7 @@
   var holiday = force && /^(tg|xm|ny|j4|ld)$/.test(force) ? force :
     between(addD(tgDay, -3), tgDay) ? "tg" :
     between(d(12, 13), d(12, 30)) ? "xm" :
-    (between(d(12, 31), d(12, 31)) || between(d(1, 1), d(1, 1))) ? "ny" :
+    (between(d(12, 31), d(12, 31)) || between(d(1, 1), d(1, /^sakima$/i.test(firstName) ? 7 : 1))) ? "ny" :
     between(d(7, 1), d(7, 5)) ? "j4" :
     between(addD(ldDay, -3), ldDay) ? "ld" : "";
 
