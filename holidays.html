@@ -74,7 +74,7 @@ html,body{background:transparent;font-family:Inter,"Segoe UI",Arial,sans-serif}
   var mode = window.MODE || p.get("m") || "hol";
   var first = ((window.NAME || p.get("c") || "").trim().split(/\s+/)[0]) || "friend";
   var scene = document.getElementById("scene");
-  var NY2 = mode === "ny" && (p.get("ny") || /^sakima$/i.test(first));
+  var NY2 = mode === "ny";
   scene.className = "scene " + (NY2 ? "ny2" : mode);
   function rnd(a,b){return a+Math.random()*(b-a)}
   function esc(s){return s.replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
