@@ -52,11 +52,11 @@ html,body{background:transparent;font-family:Inter,"Segoe UI",Arial,sans-serif}
 .ny2 .u{display:flex;flex-direction:column;align-items:center;min-width:min(14vw,21vh);padding:min(1.4vw,2vh) 0 min(1vw,1.6vh);border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(243,210,122,.35);box-shadow:0 6px 24px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.12);backdrop-filter:blur(2px)}
 .ny2 .u b{font-family:Inter,Arial,sans-serif;font-weight:600;font-size:min(8vw,15vh);line-height:1;font-variant-numeric:tabular-nums;background:linear-gradient(180deg,#fff7d6 0%,#f3d27a 55%,#c9962a 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .ny2 .u span{font-size:min(1.7vw,3vh);letter-spacing:.18em;text-transform:uppercase;color:#d8dcf5;margin-top:min(.6vw,1vh)}
-.ny2 .note{font-size:min(2.6vw,4.6vh);color:#e7e9fb;margin-top:min(1.8vw,2.8vh)}
+.ny2 .note{font-size:max(15px,min(3.3vw,6vh));font-weight:600;color:#fff;margin-top:min(1.6vw,2.4vh);text-shadow:0 2px 10px rgba(0,0,0,.45)}.ny2 .note b{color:#f3d27a}.ny2 .go{font-size:max(13.5px,min(2.8vw,5vh));color:#e7e9fb;margin-top:min(.5vw,.8vh);text-shadow:0 2px 10px rgba(0,0,0,.45)}
 .ny2 .yr{font-family:"Playfair Display",Georgia,serif;font-weight:600;font-size:min(20vw,40vh);line-height:.9;letter-spacing:.02em;background:linear-gradient(100deg,#c9962a 0%,#fff3c4 30%,#f3d27a 45%,#fff9e6 52%,#c9962a 70%,#f3d27a 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 3.2s linear infinite;filter:drop-shadow(0 4px 18px rgba(243,201,90,.35))}
 @keyframes shine{0%{background-position:120% 0}100%{background-position:-100% 0}}
 .ny2 h1{font-size:min(6.2vw,11vh);margin-top:min(.6vw,1vh);text-shadow:0 2px 14px rgba(0,0,0,.5)}
-.ny2 p{font-size:min(2.7vw,4.8vh);font-weight:500;margin-top:min(1.2vw,1.8vh);color:#e7e9fb}
+.ny2 p{font-size:max(14.5px,min(3.2vw,5.8vh));font-weight:600;margin-top:min(1vw,1.6vh);color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.5)}.ny2 p.go{font-size:max(13px,min(2.8vw,5vh));font-weight:500;color:#e7e9fb;margin-top:min(.4vw,.6vh)}
 .ny2 .pop{animation:pop .9s cubic-bezier(.2,1.4,.4,1) both}
 @keyframes pop{0%{opacity:0;transform:scale(.4)}100%{opacity:1;transform:scale(1)}}
 .ny2 .tap{position:absolute;right:3%;bottom:4%;z-index:7;font-size:min(1.6vw,2.8vh);color:rgba(255,255,255,.55);letter-spacing:.06em}
@@ -104,14 +104,14 @@ html,body{background:transparent;font-family:Inter,"Segoe UI",Arial,sans-serif}
     var copy = document.getElementById("nycopy");
     function showReveal(big){
       copy.innerHTML = '<div class="yr pop">2027</div><h1 class="serif pop" style="animation-delay:.25s">Happy New Year, '+esc(first)+'!</h1>' +
-        '<p class="pop" style="animation-delay:.45s">Thank you for being there for our families in 2026.</p>';
+        '<p class="pop" style="animation-delay:.45s">Thank you for being there for our families in 2026.</p><p class="go pop" style="animation-delay:.65s">Here\u2019s to an even bigger 2027 \u2014 together we change lives.</p>';
       fw.finale(); cf.rain(big ? 260 : 160); fw.auto(true);
     }
     if (reveal) { showReveal(true); }
     else {
       copy.innerHTML = '<div class="kick">Countdown to 2027</div><div class="clock">' +
         '<div class="u"><b id="ch">00</b><span>hours</span></div><div class="u"><b id="cm">00</b><span>min</span></div><div class="u"><b id="cs">00</b><span>sec</span></div></div>' +
-        '<div class="note">'+esc(first)+', thank you for an amazing 2026 with our families.</div>';
+        '<div class="note"><b>'+esc(first)+'</b>, thank you for an amazing 2026 with our families.</div><div class="go">Let\u2019s make 2027 our best year yet \u2728</div>';
       var demo = force === "count" ? Date.now() + 12000 : null;
       var tick = setInterval(function(){
         var left = Math.max(0, (demo || START.getTime()) - Date.now()), t = Math.floor(left/1000);
