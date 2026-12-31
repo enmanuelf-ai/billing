@@ -41,7 +41,7 @@ html,body{background:transparent;font-family:Inter,"Segoe UI",Arial,sans-serif}
 .glint i{position:absolute;inset:32%;border-radius:50%;background:radial-gradient(circle,#fff 0%,rgba(255,200,230,.6) 40%,transparent 70%)}
 @keyframes glint{0%,100%{opacity:0;transform:translate(-50%,-50%) scale(.3) rotate(0)}45%,55%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(25deg)}}
 /* ===== Happy New Year: countdown (Dec 31) + reveal (Jan 1) ===== */
-.ny2{background:radial-gradient(120% 90% at 50% 0%,#1d2a6b 0%,#0d1446 45%,#060a26 100%)}
+.ny2{background:radial-gradient(120% 90% at 50% 0%,#2c2a7a 0%,#1a1452 45%,#0e0a33 100%)}
 .ny2 .stars{z-index:0}
 .ny2 .sky{inset:auto 0 0 0;height:34%;width:100%;z-index:1}
 .ny2 .fw{z-index:2;mix-blend-mode:screen}
@@ -185,7 +185,7 @@ html,body{background:transparent;font-family:Inter,"Segoe UI",Arial,sans-serif}
   }
   function skyline(){
     var b=[[0,62],[4,48],[9,70],[13,40],[18,58],[22,30],[25,52],[30,66],[34,44],[39,24],[42,56],[47,38],[52,64],[56,34],[61,50],[65,20],[68,46],[73,60],[77,36],[82,54],[86,28],[90,50],[95,40]];
-    var svg='<svg class="sky" viewBox="0 0 100 34" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="bgr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1240"/><stop offset="1" stop-color="#04061a"/></linearGradient></defs>';
+    var svg='<svg class="sky" viewBox="0 0 100 34" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="bgr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a1452"/><stop offset="1" stop-color="#0a0726"/></linearGradient></defs>';
     b.forEach(function(x,i){ var w=(i<b.length-1?b[i+1][0]-x[0]:5)+.6, h=34*(1-x[1]/100)*0.9+4, y=34-h;
       svg+='<rect x="'+x[0]+'" y="'+y.toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+h.toFixed(1)+'" fill="url(#bgr)"/>';
       for(var k=0;k<5;k++){ var wx=x[0]+.6+Math.random()*(w-1.6), wy=y+1.5+Math.random()*(h-3); if(Math.random()<.55) svg+='<rect x="'+wx.toFixed(2)+'" y="'+wy.toFixed(2)+'" width=".5" height=".7" fill="#f3d27a" opacity="'+(.45+Math.random()*.5).toFixed(2)+'"/>'; } });
